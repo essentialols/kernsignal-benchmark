@@ -14,7 +14,10 @@
   at 1/prevalence = 1.55, so lift cannot separate the audit and historical arms.
   Whether the GPT twin personas included respondents' earlier answers to the
   same items is not verified here; if they did, the synthetic-only arm is less
-  human-independent than its name suggests.
+  human-independent than its name suggests. Models may also have encountered
+  these public questions. Filtering to comparable questions limits coverage,
+  and some categorical variable semantics still need checking against the
+  official codebook.
 - **Cross-study transfer is limited.** On GSS the frozen Twin-2K model ranks
   discrepancy risk (AUC 0.75, 10 question families, approximate intervals) but
   its probabilities are not calibrated there. The analysis plan was fixed before
@@ -34,6 +37,9 @@
 - **Hashed respondent IDs are not a formal anonymization guarantee.** The
   benchmarks write aggregate outputs only; handle respondent-level data
   separately.
-- **No commercial or vendor validation.** All models, prompts and items come
-  from published academic datasets. Nothing here is a certification of any
-  vendor, and no risk model is approved for deployment.
+- **No commercial or vendor validation, and other gaps.** All models, prompts
+  and items come from published academic datasets. Also not demonstrated: other
+  LLMs, countries or platforms, demographic representativeness, reliable
+  per-study calibration, real decision reversals, or a prospective blinded
+  replication. Nothing here is a certification of any vendor, and no risk model
+  is approved for deployment.

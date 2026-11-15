@@ -41,7 +41,7 @@ cell-cluster-bootstrap intervals in the JSON report are not intervals for that
 same family-balanced summary. The incremental audit-versus-synthetic analyses
 are **exploratory**.
 
-## What can and cannot be concluded
+## What can be concluded
 
 1. **Within one dataset:** synthetic-only features predict which GPT-4.1-mini
    survey items diverge substantially from held-out human answers. The model
@@ -52,14 +52,7 @@ are **exploratory**.
    an incremental gain over synthetic-only requires a paired, family-level
    comparison, not a comparison of overlapping bootstrap intervals against the
    constant model.
-3. **Not demonstrated:** generalization across studies (the one transfer check
-   is in [TRANSFER_GSS.md](TRANSFER_GSS.md)), commercial synthetic-audience
-   vendors, other LLMs, countries or platforms, demographic representativeness,
-   reliable per-study calibration, real decision reversals, or a prospective
-   blinded replication.
-4. **External validity:** one published study and one GPT-4.1-mini simulation
-   release. Foundation models may have encountered publicly available
-   questions. Some categorical variable semantics need verification against the
-   official codebook, and filtering to comparable questions affects coverage.
-5. **Not a certification.** The result is not an audited third-party vendor
-   evaluation and no model is approved for use in any decision.
+
+Everything not demonstrated, including external validity and certification
+status, is listed in [limitations.md](limitations.md). The one cross-study
+check is in [TRANSFER_GSS.md](TRANSFER_GSS.md).

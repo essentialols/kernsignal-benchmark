@@ -1,11 +1,10 @@
 """Offline fixture tests, explicitly NOT independent evidence of real LLM validity."""
-from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 import pytest
 from kernsignal.paired_validation import (
-    clean_value, prepare, evaluate, _split_person_ids, _cell, THRESHOLD,
+    clean_value, prepare, evaluate, _split_person_ids, THRESHOLD,
 )
 
 

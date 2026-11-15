@@ -7,11 +7,7 @@ interpretable and evidence-backed.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-
-import numpy as np
-import pandas as pd
 
 from kernsignal.reference import read_reference, sha256
 from kernsignal.scoring import score_counts, weighted_counts
