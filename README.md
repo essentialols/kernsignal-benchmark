@@ -12,6 +12,33 @@ transfers to an independent study (GSS). The results are exploratory and come
 from published academic data, not from any commercial vendor panel. Full write-up:
 [kernsignal.ai/benchmark](https://kernsignal.ai/benchmark/).
 
+## Score your own study
+
+Have human and synthetic responses to the same questionnaire? Run a local
+comparison, with no API key or model calls. The report highlights distribution
+gaps, changes in the most popular answer, and subgroup failures hidden by the
+overall result.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m kernsignal.cli score-panels \
+  --human /path/to/human.csv \
+  --synthetic /path/to/synthetic.csv \
+  --output-dir artifacts/my-study
+```
+
+Open `artifacts/my-study/scorecard.md` for the readout and `scorecard.json` for
+all cells and source-file hashes. Each input needs at least **100 distinct
+respondents**, with one row per respondent and question; cells need **30
+effective responses per panel** to be scored. This is a direct comparison of
+two datasets, separate from the trained risk-ranking benchmark below.
+
+**Start with the [CSV format and worked walkthrough](docs/SCORE_YOUR_STUDY.md)**
+for the six required columns, an offline demo, interpretation, and common input
+errors. Your files stay on the machine where you run the command.
+
 ## Headline results
 
 Twin-2K-500, GPT-4.1-mini versus human Wave 4 answers, with respondents and

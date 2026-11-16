@@ -1,0 +1,20 @@
+{
+  "authoritative_path": "packages/scoring-core",
+  "authoritative_repository": "https://github.com/essentialols/kernsignal-benchmark",
+  "generated_sha256": {
+    "kernsignal/_vendor/SCORING_CORE_LICENSE": "e44633a9db910a57b185c993f3d3abfad58acd3a9c1314294d5727e8e18124bd",
+    "kernsignal/_vendor/__init__.py": "06f21c43543297e961d0a8e2cb533e80eab238a283b7221d44f98d52f5d5fadf",
+    "kernsignal/_vendor/scoring_core.py": "0d1d7af62ce8a46da8d5197b1c13a20702c0f9d4bb1b352cbab31ffdb3fcb2dd",
+    "kernsignal/scoring.py": "cab28dac71045b3475f26620a2481fe5e69a1382ffdbf3ae2b4b37b37c0834d1",
+    "scripts/sync_scoring_core.py": "ad0c44dd8e539983be478ebeb0b804405e6a547b7daed811856ad26683698df8"
+  },
+  "package": "kernsignal-scoring-core",
+  "schema": 1,
+  "source_sha256": {
+    "LICENSE": "e44633a9db910a57b185c993f3d3abfad58acd3a9c1314294d5727e8e18124bd",
+    "kernsignal_core/__init__.py": "7c9e5cc907e9cd6ee105e744d734cb5f9c2a41450c37ffb01ba773c764cb557a",
+    "kernsignal_core/scoring.py": "8e78c32468df547224808a82d6c61c4394de2ab437904655d2a3f84883baec93",
+    "pyproject.toml": "05618a56077bd6cbec2707fb12ded067c687b27718159e0ff6d925bbf0d98625"
+  },
+  "version": "0.1.0"
+}
