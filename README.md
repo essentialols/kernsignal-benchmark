@@ -77,6 +77,15 @@ cat artifacts/scorecard/scorecard.md
 Both demo panels are simulated, with deliberately injected distortions. The
 demo shows the scorecard mechanics, not evidence about any real system.
 
+## Repository layout
+
+- `kernsignal/`: library code (`cli.py`, `scoring.py`, `validation.py`, `paired_validation.py`, `cross_study.py`, `reference.py`).
+- `scripts/`: runnable modules (`twin2k_benchmark`, `cross_study_benchmark`, `inspect_twin2k`, `make_demo_panels`).
+- `tests/`: offline pytest suite.
+- `docs/`: results, GSS transfer notes, architecture and limitations.
+
+Notes for coding agents are in [AGENTS.md](AGENTS.md).
+
 ## Data and licenses
 
 This repository ships no data. Code is MIT-licensed ([LICENSE](LICENSE)).
