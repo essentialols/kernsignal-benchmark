@@ -56,6 +56,13 @@ The last command downloads the pinned Twin-2K-500 files (about 12 MB) into
 `data/twin2k`, runs the benchmark and writes `artifacts/twin2k/validation.json`.
 Both directories are git-ignored. Use a virtual environment (`python -m venv .venv && source .venv/bin/activate`) first.
 
+Response fingerprint (optional): compare how synthetic and real respondents answer, with the figures and the
+numbers quoted in the research post. Downloads about 30 MB (Twin-2K, the ANES thermometer package and the
+browser-agent study, each pinned to a fixed revision in `scripts/fingerprint.py`).
+`python -m scripts.fingerprint` writes `artifacts/fingerprint/`, then `python -m scripts.build_fingerprint_post`
+fills [docs/fingerprint/post.template.html](docs/fingerprint/post.template.html) from it. Add `--twin-only` to skip
+the two extra sources.
+
 GSS transfer (optional): fetch the pinned third-party replication package as
 described in [docs/TRANSFER_GSS.md](docs/TRANSFER_GSS.md), then run
 `python -m scripts.cross_study_benchmark`.
