@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The response fingerprint: where synthetic respondents can differ from real ones | Kernsignal</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="In the synthetic respondents we tested, answers were less varied, more tightly structured and more self-consistent than those of the people they imitate, and a classifier told them apart almost perfectly. What can go wrong, and how to check for it.">
+<link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+{{asset:explorer.css}}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:15px;margin:16px 0}
+th,td{border-bottom:1px solid #2a2c30;padding:8px 10px;text-align:left;vertical-align:top} th{color:var(--human);font-weight:600}
+code{font-family:var(--mono);font-size:.85em}
+ol.refs{padding-left:22px;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--fg2)} ol.refs li{margin:10px 0}
+.g3>ul:not(.summary){padding-left:22px} .g3>ul:not(.summary) li{margin:6px 0}
+.note{font-family:var(--sans);font-size:15px;color:var(--fg2)}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.article{position:relative;z-index:1}
+</style></head>
+<body><div class="article">
+
+<header class="g3">
+  <p class="back"><a href="/">Kernsignal</a></p>
+  <div class="kicker">Research note</div>
+  <h1>The response fingerprint: where synthetic respondents can differ from real ones</h1>
+  <p class="lede">Synthetic respondents may look right one question at a time and still differ as a whole. This note shows where that happened in the twins and agents we tested, and how to check for it.</p>
+  <ul class="summary">
+    <li>On <b>{{f:n_twins}}</b> real people and the AI twins built from them, the twins' answers were less varied on <b>{{f:ent_narrower}}</b> of <b>{{f:m}}</b> questions. The distance between twin and human answer distributions was <b>{{f:tvd_s}}</b> on average, against <b>{{f:tvd_w}}</b> for the same people compared with themselves at an earlier time.</li>
+    <li>The difference can sit in structure, not only in averages. These twins used the ends of a scale less often, linked their answers to each other more tightly, and were more consistent from question to question than people were.</li>
+    <li>A standard classifier separated them almost perfectly: an AUC of <b>{{f:auc_min}}</b> to <b>{{f:auc_max}}</b> on {{f:n_sources}} synthetic sources, against <b>{{f:auc_ctrl}}</b> for a control built from the same people at two points in time (0.5 is a coin flip).</li>
+    <li>This shows what can go wrong, not what every synthetic respondent does. We did not test means and rankings, subgroup results or open-ended answers, and the limits below apply.</li>
+  </ul>
+  <p>Ten figures follow, from a line for every respondent to the classifier. Each responds to hover, tap and keyboard. People are always <span style="color:var(--human)">blue</span>, synthetic respondents always <span style="color:var(--synth)">amber</span>.</p>
+</header>
+
+<section class="chapter g3" id="why">
+  <h2>Why look at the fingerprint</h2>
+  <p>Most checks on synthetic respondents compare an average: does the twin's mean agreement with a statement match the panel's? An average can match while other properties differ. A real respondent leaves a pattern across a whole questionnaire: how often they pick the ends of a scale, which answers go together, how they move from one question to the next. We call this the fingerprint, and compare it between people and the models that imitate them. This note is about what can go wrong and how to check for it. It is not a verdict on synthetic respondents: the results are for the specific twins and agents listed below.</p>
+</section>
+
+<section class="chapter g3" id="compared">
+  <h2>What was compared</h2>
+  <table>
+  <thead><tr><th>Source</th><th>Humans</th><th>Synthetic</th><th>Items used</th></tr></thead>
+  <tbody>
+  <tr><td>Twin-2K-500 <a href="#ref-twin">[1]</a></td><td>{{f:n_twins}} people, final wave and an earlier wave</td><td>GPT-4.1-mini twins, each built from one participant's data</td><td>{{f:m}} closed-form questions</td></tr>
+  <tr><td>ANES thermometers <a href="#ref-anes">[2]</a></td><td>{{f:anes_n}} respondent records</td><td>4 language models (Haiku, Ministral, Qwen, gpt-oss) given a narrative persona</td><td>11 ratings from 0 to 100</td></tr>
+  <tr><td>Browser agents <a href="#ref-agents">[3]</a></td><td>{{f:ag_nh}} in-person respondents</td><td>{{f:ag_na}} runs by autonomous browser agents (Atlas, Comet, Manus)</td><td>12 survey items</td></tr>
+  </tbody></table>
+  <p><strong>Twin-2K-500</strong> is a sample of 2,058 US adults designed to be representative of the US population, surveyed in four waves. Waves 1 to 3, a week apart, mixed demographics, psychological scales, cognitive tasks, economic preferences and behavioural economics experiments. Wave 4, two weeks later, repeated the heuristics-and-biases experiments as a test-retest check. Our {{f:m}} questions come from those repeated experiments: {{f:n_policy}} on policy views, {{f:n_benrisk}} on the benefit and risk of technologies, 2 choices and {{f:n_buy}} buy-or-not decisions at different prices. The twins are the dataset's GPT-4.1-mini simulations of wave 4.</p>
+  <p><strong>ANES thermometers</strong> are 0 to 100 "feeling thermometer" ratings from the American National Election Studies 2016 and 2020 surveys, toward eleven groups: the Republican and Democratic parties, liberals, conservatives, Muslims, gays and lesbians, Christians, Jews, and Asian, Black and White Americans. The models each answered as a persona written from the respondent's demographics, ideology and party identification (the package's narrative condition). We use a random {{f:anes_n}} of the respondents for whom all four models returned a valid answer.</p>
+  <p><strong>Browser agents</strong> come from a study of whether AI agents can pass as human respondents in online surveys. The humans are 211 participants recruited in person at Mindworks, a public behavioural science museum and laboratory run by the University of Chicago; they took one of two survey versions (merged here), and {{f:ag_nh}} have an answer to all 12 items in the released files. The agents are three commercial browser agents (December 2025 to January 2026) that completed the survey autonomously, under a general prompt and an enhanced prompt; runs with a human helping are excluded. The 12 items we use are two rating scales, a brand rating, a product preference, shopping and buying habits, and familiarity with and use of AI.</p>
+  <p>Everything below that is not marked otherwise comes from Twin-2K, where each person has two real sets of answers and one synthetic one. That pairing gives a noise floor: how far people drift from themselves between waves. A synthetic gap means little until it is set against that. Figures 1 and 2 also run on ANES and on the browser agents; figure 10 compares all three.</p>
+  <p class="note"><b>How the twins were made.</b> Whether the twin's prompt included the person's earlier answers to the same items has not been verified here. If it did, the twin has already seen the earlier wave, so comparing the two is not an independent check.</p>
+</section>
+
+<section class="chapter g3" id="c1">
+  <div class="level"><i></i> Figure 1 <span class="part">&middot; Overview</span></div>
+  <h2>Every respondent as a line</h2>
+  <p>Each respondent becomes one line that runs through the questions in survey order, from the lowest answer at the bottom of each axis to the highest at the top. Lines are translucent, so colour deepens where many people answered alike.</p>
+  <p>Click or tap an answer on any axis to follow everyone who gave it, then add a second one. The share of each group on the same path appears under the chart. Arrow keys move between answers. In Twin-2K the twelve questions mix policy, product-risk and purchase items.</p>
+  <figure class="fig" id="fig1" aria-label="Answer paths, human against synthetic"></figure>
+</section>
+
+<section class="chapter g3" id="c2">
+  <div class="level"><i></i> Figure 2 <span class="part">&middot; Overview</span></div>
+  <h2>The same respondents as a tree</h2>
+  <p>Now split the respondents question by question. Answers are grouped into low, mid and high, and the width of a band is the share of respondents on that branch. Hover to trace a branch through both trees, or click to pin it. Pins from figure 1 show here as brighter branches.</p>
+  <figure class="fig" id="fig2" aria-label="Branching tree of answers, human against synthetic"></figure>
+</section>
+
+<section class="chapter g3" id="c3">
+  <div class="level"><i></i> Figure 3 <span class="part">&middot; Spread</span></div>
+  <h2>Twins used the answer options differently: a gap of <span class="nums" data-f="tvd12"></span> on twelve selected questions</h2>
+  <p>Pick a question to see how each answer option was used. The gap in the cards is the total variation distance: the share of answers you would have to move to make the two distributions match, from 0 for identical to 1 for no overlap.</p>
+  <p>The twelve questions in figure 1 were selected to span the scales. Their average gap is <span class="nums" data-f="tvd12"></span>, against <span class="nums" data-f="tvd_s"></span> across all <span class="nums" data-f="m"></span> questions.</p>
+  <figure class="fig" id="fig3" aria-label="Answer shares for one question"></figure>
+</section>
+
+<section class="chapter g3" id="c4">
+  <div class="level"><i></i> Figure 4 <span class="part">&middot; Spread</span></div>
+  <h2>On <span class="nums" data-f="ent_narrower"></span> of <span class="nums" data-f="m"></span> questions, twins' answers were less varied than people's</h2>
+  <p>Entropy says how widely answers spread over the options: 0 when everyone answers the same, 1 when the options are used evenly. Averaged over all questions it was <span class="nums" data-f="ent_h"></span> for people and <span class="nums" data-f="ent_s"></span> for twins.</p>
+  <p>Switch to the gap view to compare with the same people answering in an earlier wave. That gap is ordinary human noise, <span class="nums" data-f="tvd_w"></span> on average. The synthetic gap averaged <span class="nums" data-f="tvd_s"></span> and was larger on <span class="nums" data-f="tvd_above"></span> of <span class="nums" data-f="m"></span> questions.</p>
+  <p><span class="nums" data-f="n_buy"></span> of the <span class="nums" data-f="m"></span> questions are the same buy-or-not question at different prices, so they start collapsed into one row. Averaged by group, the synthetic gap was <span class="nums" data-f="gap_policy"></span> for policy questions, <span class="nums" data-f="gap_benrisk"></span> for benefit and risk ratings and <span class="nums" data-f="gap_buy"></span> for purchase questions. For purchase questions people's own earlier-wave gap was <span class="nums" data-f="gapw_buy"></span>.</p>
+  <figure class="fig" id="fig4" aria-label="Entropy and gap for every question"></figure>
+</section>
+
+<section class="chapter g3" id="c5">
+  <div class="level"><i></i> Figure 5 <span class="part">&middot; Spread</span></div>
+  <h2>Twins used the ends of a scale less often: <span class="nums" data-f="ext_s"></span>% of answers against <span class="nums" data-f="ext_h"></span>%</h2>
+  <p>Some people pick extremes and others stay in the middle. Each respondent is placed by how often they pick an end of a scale and how often they pick the exact middle. The middle option was chosen <span class="nums" data-f="mid_h"></span>% of the time by people and <span class="nums" data-f="mid_s"></span>% by twins. Whether this carries over to other models and prompts is open.</p>
+  <figure class="fig" id="fig5" aria-label="Response style map"></figure>
+</section>
+
+<section class="chapter g3" id="c6">
+  <div class="level"><i></i> Figure 6 <span class="part">&middot; Structure</span></div>
+  <h2>Answer-to-answer patterns differed by <span class="nums" data-f="trans_mean"></span> points per cell, against <span class="nums" data-f="trans_w"></span> for people's earlier wave</h2>
+  <p>Given a person's first answer, where does the second land? Each row is a first answer and each cell the share of that row. Rows with fewer than 20 respondents on either side are hatched and left out of the averages; an answer no twin ever gave is the most common reason.</p>
+  <figure class="fig" id="fig6" aria-label="Conditional answer patterns for question pairs"></figure>
+</section>
+
+<section class="chapter g3" id="c7">
+  <div class="level"><i></i> Figure 7 <span class="part">&middot; Structure</span></div>
+  <h2>Twins' answers moved together more tightly: <span class="nums" data-f="mabs_s"></span> against <span class="nums" data-f="mabs_h"></span></h2>
+  <p>Each cell is the rank correlation between two of 28 questions chosen across all question groups, a measure of how reliably two answers rise together. The mean absolute correlation was <span class="nums" data-f="mabs_h"></span> for people, <span class="nums" data-f="mabs_s"></span> for twins and <span class="nums" data-f="mabs_w"></span> for people in an earlier wave. A single underlying dimension carried <span class="nums" data-f="pc1_h"></span>% of the variation among people and <span class="nums" data-f="pc1_s"></span>% among twins.</p>
+  <p>Cell by cell, the twin matrix differed from the human one by <span class="nums" data-f="cd_s"></span> on average. The earlier-wave matrix differed by <span class="nums" data-f="cd_w"></span>.</p>
+  <figure class="fig" id="fig7" aria-label="Correlation matrices and variance by component"></figure>
+</section>
+
+<section class="chapter g3" id="c8">
+  <div class="level"><i></i> Figure 8 <span class="part">&middot; Structure</span></div>
+  <h2>Twins sat in a different part of the map: <span class="nums" data-f="overlap"></span>% overlap, against <span class="nums" data-f="overlap_w"></span>% for people's earlier wave</h2>
+  <p>The map places each respondent by all 60 answers at once. It is a principal component analysis fitted on people and twins together, so both share one map. The earlier wave, projected on the same map, overlaps people by <span class="nums" data-f="overlap_w"></span>%, so the <span class="nums" data-f="overlap"></span>% for twins marks a real shift.</p>
+  <p>Relative to people, twins spread <span class="nums" data-f="sp1"></span> times as far along the first component and <span class="nums" data-f="sp2"></span> times as far along the second. Their cloud had a different shape.</p>
+  <figure class="fig" id="fig8" aria-label="Respondent map on two principal components"></figure>
+</section>
+
+<section class="chapter g3" id="c9">
+  <div class="level"><i></i> Figure 9 <span class="part">&middot; Consistency</span></div>
+  <h2>A twin repeated other twins, and agreed with the participant it was built from less than that participant agreed with themselves</h2>
+  <p>A pattern is the full sequence of twelve answers one respondent gave. In this data people almost never gave the same twelve answers as anyone else: <span class="nums" data-f="dist_h"></span> distinct patterns among <span class="nums" data-f="n_twins"></span> people. Twins produced <span class="nums" data-f="dist_s"></span>, so they repeated each other more. Exact overlap is tiny for everyone: <span class="nums" data-f="ovl"></span>% of twin patterns appear among people, and <span class="nums" data-f="ovl_w"></span>% of earlier-wave patterns do.</p>
+  <p>A twin matched its person on <span class="nums" data-f="ag_s"></span>% of 60 answers. The person matched their own earlier wave on <span class="nums" data-f="ag_w"></span>%. Part of any match is chance. From the answer shares alone you would expect <span class="nums" data-f="ch_s"></span>% for twins and <span class="nums" data-f="ch_w"></span>% for the earlier wave, which gives a chance-corrected agreement (kappa) of <span class="nums" data-f="kap_s"></span> and <span class="nums" data-f="kap_w"></span>.</p>
+  <figure class="fig" id="fig9" aria-label="Pattern coverage and agreement with the same person"></figure>
+</section>
+
+<section class="chapter g3" id="c10">
+  <div class="level"><i></i> Figure 10 <span class="part">&middot; Detection</span></div>
+  <h2>A classifier could tell every synthetic source from people almost perfectly</h2>
+  <p>The last test asks directly. A classifier sees only a respondent's answers and says whether they came from a person or from a synthetic source. It is scored on respondents it never saw, with a participant and the twin built from them always kept together. The curve plots the share of synthetic respondents caught against the share of people wrongly flagged. The area under the curve (AUC) is 0.5 when the two cannot be told apart and 1 when they always can.</p>
+  <p>Every synthetic source scored between <span class="nums" data-f="auc_min"></span> and <span class="nums" data-f="auc_max"></span>. Only Twin-2K has a human-against-human control, the same people in two waves, and it scored <span class="nums" data-f="auc_ctrl"></span>. The diamonds show the score when every question's answers are shuffled independently, which removes how answers go together and keeps how each question is answered. It stayed between <span class="nums" data-f="marg_min"></span> and <span class="nums" data-f="marg_max"></span> for the synthetic sources and was <span class="nums" data-f="marg_ctrl"></span> for the control, so the difference was already present in how each question is answered. On ANES, rounding the ratings to the nearest ten left every model at <span class="nums" data-f="anes_bin_min"></span> or above, so the result does not depend on rounding habits.</p>
+  <p class="note">For the browser agents the comparison is confounded: they differ from the in-person humans in mode (in person against online) as well as in kind, so a high score there is weaker evidence than the twin result.</p>
+  <figure class="fig" id="fig10" aria-label="Classifier detectability of synthetic answers"></figure>
+</section>
+
+<section class="chapter g3" id="trust">
+  <h2>How far to trust it</h2>
+  <ul>
+    <li>One model produced the Twin-2K twins, and we did not see the prompts used to create them. A different model or a better prompt may leave a different fingerprint.</li>
+    <li>The question sets in figures 1, 3, 7 and 9 are hand-picked, and {{f:n_buy}} of the {{f:m}} Twin-2K questions are one type.</li>
+    <li>Only closed-form questions are covered, and nothing here is broken down by subgroup.</li>
+    <li>We tested whether twins can be distinguished, not whether their means or rankings are usable for a given study. A twin can be easy to spot and still give useful averages, or the reverse.</li>
+    <li>The classifier saturates, so figure 10 shows that sources differ and ranks questions. It does not say which source is closer to the truth.</li>
+    <li>The agent comparison mixes mode and survey version with agent type.</li>
+    <li>A fingerprint in these respondents says nothing about other models or setups, or about what better design could remove. We propose no fix here.</li>
+  </ul>
+</section>
+
+<section class="chapter g3" id="reading">
+  <h2>What this means for buyers</h2>
+  <p>Synthetic respondents can be useful, and how well they hold up depends on the model, the prompt and the questions. If you use them:</p>
+  <ol class="todo">
+    <li>Test a synthetic audience for detectability on your own questions, and read the score next to a human-against-human control.</li>
+    <li>Look past averages. Spread, correlation and repeated paths each differed between the two groups in the figures above.</li>
+    <li>Send human review to the questions with the largest gaps first, and use the earlier-wave gap as the bar a synthetic gap has to clear.</li>
+  </ol>
+  <p>Kernsignal builds and checks synthetic audiences against human data. To run this comparison on your questions, <a href="mailto:hello@kernsignal.ai">get in touch</a>.</p>
+</section>
+
+<footer class="foot g3" id="data">
+  <p><b>Data and code.</b> All three sources are public, and the analysis downloads them at the fixed revisions below. Figures 1 and 2 draw a random sample of 400 twins, 300 ANES respondents and 210 respondents per side for the agents; the other figures use every respondent with a complete answer on the questions shown. No individual's identifier or free text appears in this page: lines show answer codes only.</p>
+  <ol class="refs">
+    <li id="ref-twin">Toubia, Gui, Peng, Merlau, Li and Chen, "Twin-2K-500: A Data Set for Building Digital Twins of over 2,000 People Based on Their Answers to over 500 Questions", <em>Marketing Science</em> 44(6):1446-1455 (2025), DOI 10.1287/mksc.2025.0262; dataset <code>LLM-Digital-Twin/Twin-2K-500</code> on Hugging Face, revision <code>f883165</code>. CC BY 4.0.</li>
+    <li id="ref-anes">"When Does Prompt Structure Matter? A Multi-Model Evaluation of Synthetic Survey Respondents", <em>Survey Practice</em> (special issue on AI-assisted surveys); replication package <code>fredrabelo/prompt-synthetic-fidelity</code>, commit <code>1d96317</code>. Code MIT, model outputs CC BY 4.0. Respondent data are from the ANES Time Series Cumulative Data File (American National Election Studies), through Bisbee, Clinton, Dorff, Kenkel and Larson (2024), <em>Political Analysis</em> 32(4):401-416, Dataverse DOI 10.7910/DVN/VPN481 (CC0). ANES terms of use apply: research or statistical use only, no identification of individual respondents.</li>
+    <li id="ref-agents">Zhang, Walatka, Chen, Moore, Urminsky, Fernandez, Low, Bogard and Fox, "Estimating the threat of AI-agent responding across online survey platforms", <em>PNAS</em> 123(42):e2606460123 (2026), DOI 10.1073/pnas.2606460123; materials <code>grvcezhang/ZhangEtAl2026_EstimatingAIAgentSurveyThreat</code>, commit <code>46f8d1e</code>. CC BY 4.0.</li>
+  </ol>
+  <p>Code to reproduce every number and figure: <a href="https://github.com/essentialols/kernsignal-benchmark">kernsignal-benchmark</a>, <code>python -m scripts.fingerprint</code> then <code>python -m scripts.build_fingerprint_post</code>. No respondent-level data is redistributed.</p>
+</footer>
+</div>
+<script>
+(function(){
+const D = {{explorer_data}};
+{{asset:explorer.js}}
+{{asset:hero.js}}
+})();
+</script>
+</body></html>
