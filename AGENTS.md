@@ -96,3 +96,6 @@ This file describes `main`. The branch `founder-csv-quickstart` is one commit ah
 - Editing published numbers or claims in `README.md` and `docs/`, including the limitations.
 - Anything that pushes to this public repository.
 - Running the downloads: `twin2k_benchmark` and `inspect_twin2k` contact Hugging Face, and the GSS step fetches a third-party GitHub repository. Tests and the demo need neither.
+
+## Public by design (Ingmar, 2026-12-17)
+This repo is public on purpose: code only, no data, linked from kernsignal.ai/benchmark. Never add data or private code here; all data lives in the private repo `kernsignal-data` (rule and details: its README). `python scripts/check_no_data.py` fails if a data file is tracked.
